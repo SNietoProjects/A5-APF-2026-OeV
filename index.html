@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Tema 5 — Ley del Consell: Relaciones con Les Corts y Administración | Opositar en Valencia</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --naranja: #d97706; --naranja-claro: #fef3c7; --naranja-borde: #f59e0b;
+    --azul-oscuro: #1e293b; --texto: #374151; --texto-suave: #6b7280;
+    --borde: #e5e7eb; --fondo: #fafaf9; --blanco: #ffffff;
+    --verde: #166534; --verde-bg: #f0fdf4; --verde-borde: #86efac;
+    --rojo: #991b1b; --rojo-bg: #fef2f2; --rojo-borde: #fca5a5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--fondo); color: var(--texto); min-height: 100vh; font-size: 16px; line-height: 1.6; }
+  header { background: var(--blanco); border-bottom: 1px solid var(--borde); }
+  .header-top { max-width: 860px; margin: 0 auto; padding: 1.4rem 1.5rem 1rem; display: flex; align-items: flex-start; gap: 1.2rem; }
+  .header-logo { width: 48px; height: 48px; border-radius: 8px; object-fit: contain; flex-shrink: 0; }
+  .header-textos { flex: 1; }
+  .header-site { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--naranja); font-weight: 600; margin-bottom: 3px; }
+  .header-titulo { font-family: 'Lora', serif; font-size: clamp(1.2rem, 3.5vw, 1.7rem); font-weight: 700; color: var(--azul-oscuro); line-height: 1.2; }
+  .header-sub { font-size: 0.88rem; color: var(--texto-suave); margin-top: 4px; }
+  .header-meta { background: var(--naranja-claro); border-top: 1px solid #fde68a; padding: 0.55rem 1.5rem; }
+  .header-meta-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; font-size: 0.83rem; color: #92400e; font-weight: 500; }
+  .barra-wrap { position: sticky; top: 0; z-index: 100; background: var(--blanco); border-bottom: 1px solid var(--borde); padding: 0.6rem 1.5rem; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+  .barra-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 1rem; }
+  .barra-track { flex: 1; height: 6px; background: #f3f4f6; border-radius: 99px; overflow: hidden; }
+  .barra-fill { height: 100%; background: var(--naranja); border-radius: 99px; transition: width 0.35s ease; width: 0%; }
+  .barra-num { font-size: 13px; font-weight: 600; color: var(--azul-oscuro); white-space: nowrap; min-width: 52px; }
+  .barra-score { font-size: 13px; color: var(--texto-suave); white-space: nowrap; }
+  .barra-score .ok { color: var(--verde); font-weight: 600; }
+  .barra-score .ko { color: var(--rojo); font-weight: 600; }
+  main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+  .card { background: var(--blanco); border: 1px solid var(--borde); border-radius: 10px; padding: 1.5rem 1.6rem; margin-bottom: 1.4rem; transition: box-shadow 0.2s; }
+  .card:hover { box-shadow: 0 3px 14px rgba(0,0,0,0.06); }
+  .card-num { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--naranja); margin-bottom: 0.5rem; }
+  .card-pregunta { font-family: 'Lora', serif; font-size: 1rem; font-weight: 600; line-height: 1.55; color: var(--azul-oscuro); margin-bottom: 1.1rem; }
+  .opciones { display: flex; flex-direction: column; gap: 0.45rem; }
+  .opcion { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.7rem 1rem; border: 1.5px solid var(--borde); border-radius: 7px; cursor: pointer; background: var(--blanco); text-align: left; font-family: 'Source Sans 3', sans-serif; font-size: 0.93rem; color: var(--texto); line-height: 1.5; transition: border-color 0.15s, background 0.15s; width: 100%; }
+  .opcion:hover:not(:disabled) { border-color: var(--naranja-borde); background: var(--naranja-claro); }
+  .opcion .letra { font-weight: 700; color: var(--naranja); min-width: 18px; font-size: 0.85rem; margin-top: 2px; flex-shrink: 0; }
+  .opcion.correcta { border-color: var(--verde-borde); background: var(--verde-bg); color: var(--verde); }
+  .opcion.correcta .letra { color: #15803d; }
+  .opcion.incorrecta { border-color: var(--rojo-borde); background: var(--rojo-bg); color: var(--rojo); }
+  .opcion.incorrecta .letra { color: var(--rojo); }
+  .opcion:disabled { cursor: default; }
+  .explicacion { display: none; margin-top: 1rem; padding: 0.9rem 1rem 0.9rem 1.1rem; background: #fffbeb; border-left: 3px solid var(--naranja); border-radius: 0 6px 6px 0; font-size: 0.875rem; line-height: 1.65; color: var(--texto); }
+  .explicacion.visible { display: block; animation: fadeIn 0.22s ease; }
+  .explicacion strong { color: var(--azul-oscuro); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+  .resultado { display: none; background: var(--blanco); border: 1px solid var(--borde); border-radius: 12px; padding: 2.5rem 2rem 2rem; margin: 1.5rem 0 2rem; text-align: center; }
+  .resultado.visible { display: block; animation: fadeIn 0.3s ease; }
+  .resultado-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--naranja); font-weight: 600; margin-bottom: 0.5rem; }
+  .resultado h2 { font-family: 'Lora', serif; font-size: 1.75rem; font-weight: 700; color: var(--azul-oscuro); margin-bottom: 0.3rem; }
+  .resultado-nota { font-size: 3.2rem; font-weight: 700; color: var(--azul-oscuro); line-height: 1; margin: 1rem 0 0.3rem; font-family: 'Lora', serif; }
+  .resultado-nota span { color: var(--naranja); }
+  .calif-badge { display: inline-block; padding: 5px 16px; border-radius: 99px; font-size: 0.9rem; font-weight: 600; margin: 0.6rem 0 1.5rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 1.5rem; }
+  .stat { background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; padding: 0.9rem 0.5rem; }
+  .stat-num { font-size: 1.9rem; font-weight: 700; font-family: 'Lora', serif; }
+  .stat-lab { font-size: 0.78rem; color: var(--texto-suave); margin-top: 2px; }
+  .resultado-hint { font-size: 0.85rem; color: var(--texto-suave); margin-bottom: 1.2rem; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 0.7rem 1.6rem; border-radius: 7px; font-family: 'Source Sans 3', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.18s; }
+  .btn-naranja { background: var(--naranja); color: white; }
+  .btn-naranja:hover { background: #b45309; transform: translateY(-1px); }
+  .divider { text-align: center; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--texto-suave); margin: 2rem 0 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--borde); }
+  @media (max-width: 580px) { main { padding: 1.2rem 1rem 4rem; } .card { padding: 1.1rem; } .stats { grid-template-columns: 1fr 1fr; } .header-top { padding: 1rem; gap: 0.8rem; } .header-meta { padding: 0.5rem 1rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <img class="header-logo"
+      src="https://opositorgva.wordpress.com/wp-content/uploads/2024/04/cropped-opositar-en-valencia-logo-sin-fondo.png"
+      alt="Opositar en Valencia" onerror="this.style.display='none'">
+    <div class="header-textos">
+      <div class="header-site">Opositar en Valencia · GVA</div>
+      <div class="header-titulo">Tema 5 — Ley del Consell: Relaciones con Les Corts y Administración Pública</div>
+      <div class="header-sub">Títulos III, IV y V · Moción de censura, legislación delegada, organización administrativa · Subalterno APT-APF</div>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="header-meta-inner">
+      <span>📋 50 preguntas</span>
+      <span>🎯 Nivel medio-alto</span>
+      <span>🔀 Orden aleatorio en cada intento</span>
+      <span>✅ Explicación en cada respuesta</span>
+    </div>
+  </div>
+</header>
+
+<div class="barra-wrap">
+  <div class="barra-inner">
+    <div class="barra-track"><div class="barra-fill" id="barraFill"></div></div>
+    <span class="barra-num" id="barraNum">0 / 50</span>
+    <span class="barra-score"><span class="ok" id="scoreOk">✓ 0</span> &nbsp;<span class="ko" id="scoreKo">✗ 0</span></span>
+  </div>
+</div>
+
+<main id="mainContent"></main>
+
+<script>
+const BANCO = [
+  {
+    p: "Según el artículo 44.1 de la Ley del Consell, ¿en qué momento del año realiza el Consell su declaración de política general ante Les Corts?",
+    ops: ["En el primer pleno del segundo período ordinario de sesiones, en el mes de febrero", "En el primer pleno del primer período ordinario de sesiones anual, en el mes de septiembre", "En el pleno de apertura de la legislatura, en cualquier mes del año", "En el mes de diciembre, coincidiendo con la aprobación de los presupuestos"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 44.1 de la Ley del Consell establece que el Consell, a través del President, realizará ante Les Corts una declaración de política general en el primer pleno del primer período ordinario de sesiones anual, que tiene lugar en el mes de septiembre. Dicha declaración va seguida de debate y puede concluir con la aprobación de resoluciones."
+  },
+  {
+    p: "¿En qué supuesto NO tiene lugar el debate de política general previsto en el artículo 44.1 de la Ley del Consell?",
+    ops: ["Cuando el Consell así lo decide por mayoría absoluta de sus miembros", "Los años en que se celebre debate de investidura, bien por elecciones a Les Corts o por cualquier otra causa", "Cuando Les Corts acuerden sustituirlo por un debate de presupuestos", "Cuando el President esté de baja por enfermedad durante el mes de septiembre"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 44.1 párrafo segundo de la Ley del Consell establece expresamente que los años en que se celebre debate de investidura, ya sea por la celebración de elecciones a Les Corts o por cualquier otra causa, no tendrá lugar el debate de política general. El debate de investidura lo sustituye funcionalmente en esos años."
+  },
+  {
+    p: "Según el artículo 45.2 de la Ley del Consell, ¿en qué plazo máximo debe el Consell facilitar a Les Corts la información o documentación solicitada?",
+    ops: ["En un plazo no superior a quince días", "En un plazo no superior a treinta días, o manifestar las razones fundadas en derecho que lo impidan", "En un plazo no superior a cuarenta y cinco días hábiles", "En el plazo que establezca la Mesa de Les Corts en cada caso concreto"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 45.2 de la Ley del Consell establece que el Consell deberá facilitar la información o documentación solicitada por Les Corts en un plazo no superior a treinta días, o bien manifestar las razones fundadas en derecho que impidan proporcionarla. Este plazo es una garantía del control parlamentario sobre la acción del ejecutivo autonómico."
+  },
+  {
+    p: "Conforme al artículo 45.4 de la Ley del Consell, ¿a través de qué instancias se canaliza la relación ordinaria entre el Consell y Les Corts?",
+    ops: ["A través del Secretario del Consell y del Secretario General de Les Corts", "A través de la Presidencia de la Generalitat y del representante del Consell en la Junta de Portavoces", "A través del Conseller competente en la materia y del Presidente de la Comisión parlamentaria correspondiente", "A través del Consell Jurídic Consultiu como mediador institucional"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 45.4 de la Ley del Consell establece que la relación ordinaria entre el Consell y Les Corts se canalizará a través de la Presidencia de la Generalitat y del representante del Consell en la Junta de Portavoces. Esta doble vía permite tanto la comunicación institucional formal como la coordinación parlamentaria cotidiana."
+  },
+  {
+    p: "¿Pueden los Secretarios Autonómicos comparecer ante las Comisiones de Les Corts, según el artículo 45.5 de la Ley del Consell?",
+    ops: ["No, solo los miembros del Consell (Consellers y Vicepresidentes) pueden comparecer ante Les Corts", "Sí, pueden comparecer a iniciativa propia y siempre por requerimiento de la Comisión, para informar y responder preguntas", "Solo pueden comparecer si el Conseller correspondiente lo autoriza expresamente mediante Orden", "Sí, pero únicamente en la Comisión de Control Presupuestario y nunca en el Pleno"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 45.5 de la Ley del Consell reconoce que los Secretarios Autonómicos pueden comparecer ante las Comisiones de Les Corts a iniciativa propia y siempre por requerimiento de la Comisión, para informar de la materia objeto de debate y responder preguntas. Esta posibilidad amplía los cauces de control parlamentario al nivel directivo superior."
+  },
+  {
+    p: "Según el artículo 46 de la Ley del Consell, ¿cuáles son los instrumentos a través de los cuales es exigible la responsabilidad del Consell ante Les Corts?",
+    ops: ["La interpelación parlamentaria y la proposición no de ley", "La moción de censura y la cuestión de confianza", "El recurso de inconstitucionalidad y el conflicto de competencias", "La comisión de investigación y la pregunta oral en pleno"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 46 de la Ley del Consell establece que el Consell responde solidariamente de su gestión política ante Les Corts, sin perjuicio de la responsabilidad directa de sus miembros, y que esta responsabilidad es exigible por medio de la moción de censura y de la cuestión de confianza. Ambos instrumentos implican la posibilidad de retirar la confianza al ejecutivo."
+  },
+  {
+    p: "¿Qué fracción mínima de Diputados debe proponer la moción de censura al President, según el artículo 48 de la Ley del Consell?",
+    ops: ["Al menos la décima parte de los Diputados", "Al menos la quinta parte de los Diputados, en escrito motivado", "Al menos la cuarta parte de los Diputados", "Al menos un tercio de los Diputados"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 48 de la Ley del Consell establece que la moción de censura deberá ser propuesta, al menos, por la quinta parte de los Diputados en escrito motivado e incluir un candidato a la Presidencia que haya aceptado la candidatura. Esta exigencia de la quinta parte es más alta que la décima parte exigida en el ámbito estatal (art. 113.2 CE)."
+  },
+  {
+    p: "Admitida a trámite una moción de censura, ¿a quiénes debe la Mesa de Les Corts comunicar su presentación, según el artículo 48 de la Ley del Consell?",
+    ops: ["Al Rey y al Presidente del Gobierno del Estado, para su conocimiento", "Al President de la Generalitat y a los síndicos de los grupos parlamentarios", "Al Consell Jurídic Consultiu y al Tribunal Superior de Justicia de la CV", "Al Consell en pleno, para que delibere sobre su respuesta política"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 48 de la Ley del Consell establece que, admitida a trámite la moción de censura, la Mesa de Les Corts dará cuenta de su presentación al President de la Generalitat y a los síndicos de los grupos parlamentarios. Esta comunicación formal permite al ejecutivo y a todos los grupos conocer el inicio del procedimiento de exigencia de responsabilidad."
+  },
+  {
+    p: "Según el artículo 49.1 de la Ley del Consell, ¿en qué plazo pueden presentarse mociones de censura alternativas a la inicial?",
+    ops: ["Dentro de los cinco días siguientes a la presentación de la moción inicial", "Dentro de los dos días siguientes a la presentación de la moción de censura inicial", "Dentro de las cuarenta y ocho horas previas a la votación de la moción", "En cualquier momento antes de que comience el debate parlamentario"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 49.1 de la Ley del Consell establece que dentro de los dos días siguientes a la presentación de la moción de censura podrán presentarse mociones alternativas, que deben reunir los mismos requisitos que la moción inicial. Estas mociones alternativas quedan sometidas a los mismos trámites que la moción principal."
+  },
+  {
+    p: "¿Cuántos días deben transcurrir como mínimo desde la presentación de la moción de censura hasta su votación, según el artículo 49.2 de la Ley del Consell?",
+    ops: ["Al menos dos días", "Al menos tres días hábiles", "Al menos cinco días desde su presentación", "Al menos siete días naturales"],
+    c: 2,
+    exp: "<strong>Respuesta correcta: C.</strong> El art. 49.2 de la Ley del Consell establece que la moción de censura no podrá ser votada hasta que transcurran como mínimo cinco días desde su presentación. Este plazo de reflexión evita que la votación se celebre de forma precipitada y permite la negociación y el análisis político de las consecuencias institucionales."
+  },
+  {
+    p: "¿Qué mayoría se requiere para que la moción de censura sea aprobada, según el artículo 49.4 de la Ley del Consell?",
+    ops: ["Mayoría simple de los Diputados presentes en la sesión", "Mayoría de tres quintos de los miembros de Les Corts", "Voto favorable de la mayoría absoluta de los miembros de Les Corts", "Mayoría de dos tercios de los miembros de Les Corts"],
+    c: 2,
+    exp: "<strong>Respuesta correcta: C.</strong> El art. 49.4 de la Ley del Consell exige para la aprobación de la moción de censura el voto favorable de la mayoría absoluta de los miembros de Les Corts. Si se aprueba la moción, no se someterán a votación las mociones alternativas que se hubieran presentado. El umbral de mayoría absoluta garantiza estabilidad institucional."
+  },
+  {
+    p: "Si la moción de censura es aprobada por Les Corts, ¿qué ocurre con el candidato incluido en ella, según el artículo 50.1 de la Ley del Consell?",
+    ops: ["Debe pasar por una nueva votación de investidura antes de ser nombrado President", "Se entiende investido de la confianza de la Cámara y el Presidente de Les Corts lo comunica al Rey para su nombramiento", "Asume interinamente las funciones del President durante un plazo de diez días hasta que el Rey lo nombre formalmente", "Queda designado President en funciones hasta que Les Corts celebren un nuevo debate de investidura"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 50.1 de la Ley del Consell establece que, aprobada la moción de censura, el candidato incluido en ella se entenderá automáticamente investido de la confianza de la Cámara, hecho que el Presidente de Les Corts debe comunicar al Rey a los efectos de su nombramiento. No es necesaria una nueva votación de investidura."
+  },
+  {
+    p: "Según el artículo 50.2 de la Ley del Consell, ¿qué limitación afecta a los signatarios de una moción de censura no aprobada?",
+    ops: ["No podrán presentar ninguna iniciativa parlamentaria durante el resto de la legislatura", "No podrán presentar otra moción de censura durante el mismo período de sesiones", "Quedan inhabilitados para firmar proposiciones de ley durante seis meses", "Pierden el derecho a formular interpelaciones al Consell durante el período de sesiones en curso"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 50.2 de la Ley del Consell establece que si la moción de censura o cualquiera de sus alternativas no fuese aprobada, sus signatarios no podrán presentar otra durante el mismo período de sesiones. Esta limitación, paralela a la del art. 113.4 CE, impide el uso sistemático de la moción de censura como instrumento de desgaste sin consecuencias."
+  },
+  {
+    p: "¿Sobre qué materias puede el President plantear la cuestión de confianza ante Les Corts, según el artículo 51.1 de la Ley del Consell?",
+    ops: ["Únicamente sobre su programa de gobierno global, no sobre decisiones o proyectos concretos", "Sobre su programa, una decisión política o un proyecto de Ley, previa deliberación del Consell", "Sobre materias de competencia exclusiva de la Generalitat, con autorización previa de Les Corts", "Solo sobre proyectos de ley presupuestarios o de reforma del Estatuto de Autonomía"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 51.1 de la Ley del Consell establece que el President puede plantear la cuestión de confianza sobre su programa, una decisión política o un proyecto de Ley, previa deliberación del Consell. Esta triple posibilidad replica el modelo estatal del art. 112 CE y permite al President vincular su continuidad a decisiones políticas concretas, no solo a su programa general."
+  },
+  {
+    p: "¿Cuántas horas mínimas deben transcurrir desde la presentación de la cuestión de confianza hasta su votación, según el artículo 51.3 de la Ley del Consell?",
+    ops: ["Al menos doce horas", "Al menos veinticuatro horas", "Al menos cuarenta y ocho horas", "Al menos setenta y dos horas"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 51.3 de la Ley del Consell establece que la cuestión de confianza será sometida a votación transcurridas al menos veinticuatro horas desde su presentación. Este período mínimo, más breve que el de la moción de censura (cinco días), permite a los grupos parlamentarios estudiar la posición antes de votar."
+  },
+  {
+    p: "¿Qué mayoría se requiere para que Les Corts otorguen la confianza al President en una cuestión de confianza, según el artículo 51.3 de la Ley del Consell?",
+    ops: ["Mayoría absoluta de los Diputados de Les Corts", "Mayoría de tres quintos de Les Corts", "Mayoría simple de los Diputados", "Mayoría de dos tercios de Les Corts"],
+    c: 2,
+    exp: "<strong>Respuesta correcta: C.</strong> El art. 51.3 de la Ley del Consell establece que la confianza se entenderá otorgada cuando obtenga el voto de la mayoría simple de los Diputados. Este umbral más bajo que el de la moción de censura (mayoría absoluta) favorece la continuidad del Gobierno: basta con que más Diputados voten a favor que en contra."
+  },
+  {
+    p: "Si la cuestión de confianza versara sobre un proyecto de ley, ¿qué efecto tiene su aprobación por Les Corts, según el artículo 51.3 de la Ley del Consell?",
+    ops: ["El proyecto vuelve al Consell para ser reformado antes de su promulgación", "El proyecto se entenderá aprobado según el texto enviado por el Consell, salvo que requiera mayoría cualificada", "El proyecto queda suspendido hasta que Les Corts lo tramiten por el procedimiento ordinario", "El proyecto se convierte automáticamente en decreto-ley sin necesidad de promulgación por el President"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 51.3 de la Ley del Consell establece que si la cuestión de confianza versa sobre un proyecto de ley, éste se entenderá aprobado según el texto enviado por el Consell, excepto en los casos en que para su aprobación se requiera mayoría cualificada. En ese caso el proyecto queda automáticamente aprobado sin tramitación parlamentaria ordinaria."
+  },
+  {
+    p: "Si Les Corts niegan su confianza al President, ¿qué procedimiento se activa según el artículo 52 de la Ley del Consell?",
+    ops: ["El President continúa en funciones durante noventa días hasta que se forme nuevo Consell", "Se procede a la elección del nuevo President de la Generalitat de acuerdo con el artículo 2 de la Ley del Consell", "Se convoca automáticamente una moción de censura constructiva en el plazo de diez días", "El Consell en pleno asume las funciones presidenciales de forma colegiada"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 52 de la Ley del Consell establece que si Les Corts niegan su confianza, se procederá a la elección del nuevo President de la Generalitat de acuerdo con el procedimiento del art. 2 de la propia Ley. Esto implica nuevas consultas por parte del Presidente de Les Corts y un nuevo proceso de investidura."
+  },
+  {
+    p: "¿Cuáles son las materias expresamente excluidas de la delegación legislativa en el Consell, según el artículo 53 de la Ley del Consell?",
+    ops: ["Las materias presupuestarias, las cuestiones internacionales y las leyes de reforma del Estatuto", "Las que afecten a derechos fundamentales y libertades públicas, al ordenamiento institucional básico, al régimen electoral y las que requieran mayoría cualificada", "Solo las materias propias de ley orgánica estatal, que no pueden ser objeto de delegación autonómica", "Las que afecten a las competencias de las Diputaciones Provinciales y a los entes locales"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 53 de la Ley del Consell enumera cuatro exclusiones de la delegación legislativa: a) materias que afecten al desarrollo de derechos fundamentales y libertades públicas; b) al ordenamiento institucional básico de la Comunitat o al régimen jurídico de su Administración; c) al régimen electoral; d) las que requieran mayoría cualificada para su aprobación."
+  },
+  {
+    p: "Según el artículo 53 de la Ley del Consell, ¿puede el Consell subdelegar las competencias que le han sido delegadas legislativamente por Les Corts?",
+    ops: ["Sí, puede subdelegar en las Consellerías competentes por razón de la materia", "Sí, pero solo en las Comisiones Delegadas del Consell y con autorización de Les Corts", "No, en ningún caso procederá la subdelegación legislativa", "Solo puede subdelegar si la ley de delegación lo autoriza expresamente"],
+    c: 2,
+    exp: "<strong>Respuesta correcta: C.</strong> El art. 53 de la Ley del Consell establece expresamente que en ningún caso procederá la subdelegación legislativa. Una vez que Les Corts delegan en el Consell la potestad de dictar normas con rango de ley, el Consell debe ejercerla directamente sin posibilidad de transferirla a órganos jerárquicamente inferiores."
+  },
+  {
+    p: "¿Cómo debe conferirse la delegación legislativa al Consell, según el artículo 54 de la Ley del Consell?",
+    ops: ["Mediante acuerdo tácito derivado de la inactividad legislativa de Les Corts durante más de seis meses", "De forma expresa, para materia concreta y con fijación de plazo para su ejercicio", "Mediante resolución de la Mesa de Les Corts, sin necesidad de Ley expresa", "De forma general y por tiempo indeterminado, a través de la Ley de Acompañamiento de los Presupuestos"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 54 de la Ley del Consell establece tres requisitos formales para la delegación legislativa: debe conferirse de forma expresa, para materia concreta y con fijación del plazo para su ejercicio. Además, la delegación no puede entenderse concedida de modo implícito ni por tiempo indeterminado, y se agota al hacer uso de ella el Consell mediante la publicación del Decreto Legislativo."
+  },
+  {
+    p: "¿Qué forma debe adoptar la delegación legislativa cuando su objeto es la formación de textos articulados, según el artículo 55.1 de la Ley del Consell?",
+    ops: ["Una Ley ordinaria de Les Corts aprobada por mayoría simple", "Una Ley de bases que delimite con precisión el objeto, alcance y principios de la delegación", "Un Decreto Legislativo provisional del Consell que se remite a Les Corts para ratificación", "Una Resolución de la Junta de Portavoces de Les Corts con rango normativo"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 55.1 de la Ley del Consell establece que cuando la delegación tiene por objeto la formación de textos articulados, debe otorgarse mediante una Ley de bases. Esta Ley debe delimitar con precisión el objeto y alcance de la delegación y los principios y criterios a seguir. En ningún caso puede autorizar la modificación de la propia Ley de bases ni facultar para dictar normas retroactivas."
+  },
+  {
+    p: "¿Cuándo debe la delegación legislativa otorgarse mediante una Ley ordinaria, según el artículo 55.2 de la Ley del Consell?",
+    ops: ["Siempre que la delegación tenga por objeto regular una materia nueva sin legislación previa", "Cuando se trate de refundir varios textos legales en uno solo, debiendo determinar el ámbito normativo de la delegación", "Cuando la materia delegada afecte a los servicios esenciales de la Comunitat Valenciana", "Cuando la delegación sea temporal y no supere los seis meses de vigencia"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 55.2 de la Ley del Consell establece que cuando la delegación tenga por objeto refundir varios textos legales en uno solo, debe otorgarse mediante una Ley ordinaria. Dicha Ley debe determinar el ámbito normativo y expresar si la delegación se circunscribe a la mera formulación de un texto único o si alcanza también a regularizar, aclarar y armonizar los textos refundidos."
+  },
+  {
+    p: "Según el artículo 56 de la Ley del Consell, ¿qué debe hacer el Consell tan pronto como haya hecho uso de una delegación legislativa?",
+    ops: ["Comunicar su uso al Tribunal Constitucional para control preventivo de constitucionalidad", "Dirigir a Les Corts la correspondiente comunicación que contenga el texto articulado o refundido objeto de la delegación", "Publicar el Decreto Legislativo en el BOE sin necesidad de trámite parlamentario posterior", "Solicitar el dictamen preceptivo del Consell Jurídic Consultiu antes de su promulgación"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 56 de la Ley del Consell establece que, tan pronto como hubiere hecho uso de la delegación legislativa, el Consell dirigirá a Les Corts la correspondiente comunicación que contendrá el texto articulado o refundido objeto de aquélla. Además, las leyes de delegación pueden establecer mecanismos adicionales de control parlamentario."
+  },
+  {
+    p: "¿Puede el Consell oponerse a la tramitación de una proposición de ley o enmienda contraria a una delegación legislativa en vigor, según el artículo 57 de la Ley del Consell?",
+    ops: ["No, el Consell no puede interferir en la iniciativa legislativa de Les Corts en ningún caso", "Sí, el Consell está facultado para oponerse a su tramitación si son contrarias a una delegación en vigor", "Solo puede oponerse mediante recurso ante el Consell Jurídic Consultiu, pero no directamente", "Solo si la proposición o enmienda afecta a materias de competencia exclusiva de la Generalitat"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 57 de la Ley del Consell establece que cuando una proposición de ley o una enmienda sean contrarias a una delegación legislativa en vigor, el Consell está facultado para oponerse a su tramitación. No obstante, en todo caso puede presentarse una proposición de ley para la derogación total o parcial de la ley de delegación, respetando la soberanía legislativa de Les Corts."
+  },
+  {
+    p: "Según el artículo 58.1 de la Ley del Consell, ¿qué materias NO pueden ser reguladas mediante decretos-leyes autonómicos?",
+    ops: ["Las materias presupuestarias y las relativas a la organización judicial en la Comunitat Valenciana", "El ordenamiento de las instituciones básicas de la Generalitat, los derechos y libertades de la CE y el Estatut, y el régimen electoral de la Comunitat Valenciana", "Las materias de competencia exclusiva del Estado y las relativas a los tratados internacionales", "Solo las materias reservadas a ley orgánica estatal, que tienen preferencia sobre los decretos-leyes autonómicos"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 58.1 de la Ley del Consell establece que los decretos-leyes no podrán afectar al ordenamiento de las instituciones básicas de la Generalitat, a los derechos, deberes y libertades de los ciudadanos establecidos en la Constitución Española y el Estatut d'Autonomia, ni al régimen electoral de la Comunitat Valenciana. Estas exclusiones son paralelas a las del art. 86.1 CE."
+  },
+  {
+    p: "¿En qué plazo deben ser sometidos los decretos-leyes al debate y votación de Les Corts, según el artículo 58.2 de la Ley del Consell?",
+    ops: ["Dentro de los quince días siguientes a su promulgación", "Dentro de los treinta días siguientes a su promulgación", "Dentro de los cuarenta y cinco días siguientes a su promulgación", "Dentro de los dos meses siguientes a su entrada en vigor"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 58.2 de la Ley del Consell establece que los decretos-leyes deberán ser inmediatamente sometidos al debate y votación de totalidad en Les Corts sobre su convalidación o derogación, dentro del plazo de los treinta días siguientes a su promulgación. Este plazo es idéntico al del art. 86.2 CE para los decretos-leyes del Gobierno central."
+  },
+  {
+    p: "Además de convalidar o derogar un decreto-ley, ¿qué otra opción tienen Les Corts según el artículo 58.3 de la Ley del Consell?",
+    ops: ["Devolverlo al Consell para su corrección en el plazo de diez días", "Acordar la tramitación de los decretos-leyes como proyectos de ley por el procedimiento de urgencia", "Suspender su aplicación mientras se tramita como proyecto de ley por el procedimiento ordinario", "Remitirlo al Consell Jurídic Consultiu para dictamen previo a su aprobación parlamentaria definitiva"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 58.3 de la Ley del Consell establece que, dentro del plazo de treinta días, Les Corts podrán acordar la tramitación de los decretos-leyes como proyectos de ley por el procedimiento de urgencia. Esta opción, que también existe en el ámbito estatal (art. 86.3 CE), permite una tramitación parlamentaria completa con enmiendas y debate articulado."
+  },
+  {
+    p: "Según el artículo 59 de la Ley del Consell, ¿qué debe especificarse en el decreto de convocatoria de elecciones a Les Corts?",
+    ops: ["Solo la fecha de la votación y la duración de la campaña electoral", "El número de diputados a elegir por circunscripción, la duración de la campaña, el día de la votación y el lugar, día y hora de constitución de Les Corts", "Únicamente la fecha de la votación y el sistema de recuento, de acuerdo con la Ley Electoral", "El nombre de los candidatos propuestos por los grupos parlamentarios y el calendario de los debates electorales"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 59 de la Ley del Consell establece que en el decreto de convocatoria de elecciones se especificará: el número de diputados a elegir por circunscripción (con un total de 99 o el que establezca la Ley Electoral), la duración de la campaña electoral, el día de la votación y el lugar, día y hora de constitución de Les Corts."
+  },
+  {
+    p: "¿Con qué principios se organiza y actúa la Administración Pública de la Generalitat, según el artículo 60 de la Ley del Consell?",
+    ops: ["Eficacia, transparencia, participación ciudadana, responsabilidad y sostenibilidad financiera", "Eficacia, publicidad, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al derecho", "Legalidad, imparcialidad, servicio al ciudadano, eficiencia y rendición de cuentas", "Objetividad, celeridad, economía procesal y acceso universal a los servicios públicos"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 60 de la Ley del Consell establece que la Administración Pública de la Generalitat se organiza y actúa con personalidad jurídica única, conforme a criterios de eficacia, publicidad, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al derecho, y dentro de la mayor economía de medios que permita obtener sus fines."
+  },
+  {
+    p: "¿Qué trámite previo exige el artículo 62 de la Ley del Consell para la creación de todo órgano administrativo que suponga un incremento del gasto público?",
+    ops: ["La autorización previa de Les Corts mediante Ley de Les Corts", "Un estudio económico del coste de su funcionamiento, el rendimiento de sus servicios y la posibilidad de aprovechamiento de medios de otras Administraciones", "El dictamen preceptivo del Consell Jurídic Consultiu y del Comité Econòmic i Social", "La memoria justificativa aprobada por el Conseller competente y refrendada por el Secretario del Consell"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 62 de la Ley del Consell establece que la creación de todo órgano administrativo que suponga un incremento del gasto público irá precedida de un estudio económico del coste de su funcionamiento, del rendimiento o utilidad de sus servicios y de la posibilidad de aprovechamiento de los medios de otras Administraciones. Es una exigencia de racionalidad y economía en el gasto público."
+  },
+  {
+    p: "¿A qué órgano puede delegar el ejercicio de sus competencias un órgano administrativo, con carácter general, según el artículo 63.1 de la Ley del Consell?",
+    ops: ["A cualquier órgano de la Administración de la Generalitat, con independencia de su nivel jerárquico", "Al órgano jerárquico inmediato inferior, salvo que por razones de eficacia sea aconsejable atribuirlo a otro órgano", "A cualquier entidad instrumental dependiente de la Generalitat, incluidos los organismos autónomos", "Solo a otros órganos del mismo Departamento, nunca a órganos de otra Conselleria"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 63.1 de la Ley del Consell establece que el ejercicio de las competencias propias de cada órgano podrá ser delegado en el órgano jerárquico inmediato inferior, salvo que por la aplicación del principio de eficacia sea aconsejable atribuirlo a otro órgano. En ningún caso cabe la delegación de competencias delegadas (prohibición de subdelegación)."
+  },
+  {
+    p: "Conforme al artículo 63.2 de la Ley del Consell, ¿en qué órgano pueden delegar sus competencias propias el Consell?",
+    ops: ["En cualquier Conselleria o Secretaría Autonómica que sea competente por razón de la materia", "En las Comisiones Delegadas del Consell, en cualquier caso", "En el President de la Generalitat, previo acuerdo del Consell en pleno", "En la Comisión de Secretarios Autonómicos y Subsecretarios"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 63.2 de la Ley del Consell establece que las competencias propias del Consell son delegables en cualquier caso en las Comisiones Delegadas del Consell. Esta previsión específica facilita la agilidad en la toma de decisiones interdepartamentales sin necesidad de reunión del Consell en pleno para cada asunto."
+  },
+  {
+    p: "¿Cuáles son las competencias no delegables según el artículo 63.3 de la Ley del Consell?",
+    ops: ["Las competencias en materia presupuestaria, las relativas a la función pública y las que afecten a derechos fundamentales", "Las que procedan de atribución expresa del Estatuto de Autonomía, las que correspondan a los Consellers como miembros del Consell y las relativas a relaciones con órganos del Estado, otras CCAA o Les Corts", "Las competencias de carácter sancionador y las que afecten a la organización interna de la Administración", "Solo las competencias exclusivas de la Generalitat en materia de ordenación del territorio y medio ambiente"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 63.3 de la Ley del Consell enumera tres tipos de competencias no delegables: a) las que procedan de atribución expresa del Estatuto de Autonomía; b) las que correspondan a los Consellers en su condición de miembros del Consell; c) las que correspondan a relaciones con órganos del Estado, de otras Comunidades Autónomas o Les Corts."
+  },
+  {
+    p: "Según el artículo 63.6 de la Ley del Consell, ¿dónde deben publicarse las delegaciones y sus renovaciones?",
+    ops: ["En el Boletín Oficial del Estado y en el DOCV de forma simultánea", "En el «Diari Oficial de la Comunitat Valenciana»", "Solo en el tablón de anuncios del Departamento que ejerce la delegación", "En el DOCV y en el diario oficial de la provincia correspondiente"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 63.6 de la Ley del Consell establece que las delegaciones y sus renovaciones deberán publicarse en el «Diari Oficial de la Comunitat Valenciana» (DOCV). Además, en las resoluciones adoptadas por delegación deberá hacerse constar expresamente este extremo, garantizando así la transparencia y la seguridad jurídica para los ciudadanos."
+  },
+  {
+    p: "¿En cuántos niveles jerárquicos se estructura la organización de las Consellerías, según el artículo 66 de la Ley del Consell?",
+    ops: ["Dos niveles: órganos superiores y nivel administrativo", "Tres niveles: órganos superiores, nivel directivo y nivel administrativo", "Cuatro niveles: órganos superiores, nivel directivo, nivel técnico y nivel administrativo", "Cinco niveles: dirección política, dirección ejecutiva, nivel directivo, nivel técnico y nivel administrativo"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 66 de la Ley del Consell establece que la organización de las Consellerías se estructura en tres niveles: órganos superiores, nivel directivo y nivel administrativo. Esta estructura tripartita define la jerarquía interna de cada Departamento y delimita las competencias de cada escalón organizativo."
+  },
+  {
+    p: "¿Qué órganos integran el nivel superior y el nivel directivo de las Consellerías, según el artículo 67 de la Ley del Consell?",
+    ops: ["Nivel superior: Conseller y Directores Generales. Nivel directivo: Secretarios Autonómicos y Subsecretarios", "Nivel superior: Conseller y Secretarios Autonómicos. Nivel directivo: Subsecretarios, Directores Generales y demás altos cargos con rango de Director General", "Nivel superior: Conseller, Secretarios Autonómicos y Subsecretarios. Nivel directivo: Directores Generales y Subdirectores Generales", "Nivel superior: Conseller. Nivel directivo: Secretarios Autonómicos, Subsecretarios y Directores Generales"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 67 de la Ley del Consell establece que los órganos superiores del Departamento son el Conseller y los Secretarios Autonómicos; el nivel directivo lo integran los Subsecretarios, los Directores Generales y demás altos cargos que ostenten el rango de Director General."
+  },
+  {
+    p: "¿De quién dependen las Secretarías Autonómicas y cuál es su función principal, según el artículo 68 de la Ley del Consell?",
+    ops: ["Dependen del Secretario del Consell; su función es preparar el orden del día de las sesiones del Consell", "Dependen del President, Vicepresidentes o Consellers; dirigen y coordinan los Centros Directivos bajo su dependencia y responden de la gestión de las materias que les sean atribuidas", "Dependen exclusivamente del Conseller; su función es ejecutar las resoluciones del Consell en el ámbito de su materia", "Dependen de la Comisión de Secretarios Autonómicos; su función es coordinar la política interdepartamental"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 68 de la Ley del Consell establece que las Secretarías Autonómicas pueden crearse bajo la dependencia del President, Vicepresidentes y Consellers. Los Secretarios Autonómicos dirigen y coordinan los Centros Directivos bajo su dependencia y responden, ante el titular del que dependan, de la gestión de las materias que les sean atribuidas."
+  },
+  {
+    p: "Conforme al artículo 68.3.c) de la Ley del Consell, ¿qué competencia tienen los Secretarios Autonómicos en materia de recursos administrativos?",
+    ops: ["Resolver todos los recursos interpuestos contra actos de su Secretaría Autonómica, incluidos los que agotan la vía administrativa", "Resolver los recursos interpuestos contra las resoluciones de los Centros Directivos bajo su dependencia cuyos actos no agoten la vía administrativa", "Interponer recursos de alzada ante el Conseller cuando se estime que una resolución de su ámbito vulnera el derecho", "Solo pueden informar preceptivamente los recursos que deba resolver el Conseller de su Departamento"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 68.3.c) de la Ley del Consell atribuye a los Secretarios Autonómicos la competencia de resolver los recursos interpuestos contra las resoluciones de los Centros Directivos bajo su dependencia cuyos actos no agoten la vía administrativa. Los actos que sí agoten la vía administrativa ya no son recurribles ante el Secretario Autonómico sino ante la jurisdicción contencioso-administrativa."
+  },
+  {
+    p: "Según el artículo 69.1 de la Ley del Consell, ¿de quién depende directamente la Subsecretaría y qué función de supervisión general ejerce?",
+    ops: ["Depende del Secretario Autonómico; su función es coordinar los servicios comunes de la Conselleria", "Depende directamente del President y de cada Conseller; lleva a cabo la inspección de todos los servicios de su ámbito y ostenta la jefatura de todo el personal de la misma", "Depende del Director General de Administración; su función es la gestión del personal funcionario", "Depende del Consell en pleno; su función es supervisar el cumplimiento de los acuerdos del Consell en cada Departamento"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 69.1 de la Ley del Consell establece que, bajo la directa dependencia del President y de cada Conseller, se creará la Subsecretaría, que llevará a cabo la inspección de todos los servicios de su ámbito y ostentará la jefatura de todo el personal de la misma. Es el órgano de apoyo horizontal más relevante en cada Conselleria."
+  },
+  {
+    p: "¿Cuál de las siguientes es una función del Subsecretario prevista en el artículo 69.2 de la Ley del Consell?",
+    ops: ["Aprobar la estructura orgánica de la Conselleria y elevarla al Consell para su aprobación definitiva", "Informar al personal directivo de cada Conselleria de la procedencia legal y viabilidad económica de sus programas de actuaciones", "Proponer al Conseller el nombramiento de los altos cargos de su Conselleria", "Ejercer la potestad reglamentaria de la Conselleria en ausencia del Conseller"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 69.2.c) de la Ley del Consell atribuye al Subsecretario la función de informar al personal directivo de la Conselleria sobre la procedencia legal y la viabilidad económica de sus programas de actuaciones. Esta función de asesoramiento jurídico-económico refuerza la coherencia de la acción administrativa en cada Departamento."
+  },
+  {
+    p: "¿Cuál de las siguientes funciones corresponde a los Directores Generales, según el artículo 70 de la Ley del Consell?",
+    ops: ["Nombrar y cesar al personal funcionario de carrera de su Dirección General mediante concurso de méritos", "Vigilar, fiscalizar y supervisar el funcionamiento de todas las dependencias a su cargo, y elevar anualmente un informe sobre su funcionamiento, coste y rendimiento", "Proponer al Consell la creación de organismos autónomos adscritos a su Dirección General", "Aprobar los reglamentos orgánicos de las unidades bajo su dependencia directa"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 70 de la Ley del Consell atribuye a los Directores Generales, entre otras funciones, vigilar, fiscalizar y supervisar el funcionamiento de todas las dependencias a su cargo, y elevar anualmente a sus órganos superiores un informe sobre el funcionamiento, coste y rendimiento de los servicios, proponiendo las modificaciones que estime oportunas."
+  },
+  {
+    p: "¿Cómo se organiza el nivel administrativo de las Consellerías, según el artículo 72 de la Ley del Consell?",
+    ops: ["En Delegaciones Territoriales, Áreas Funcionales y Unidades de Gestión", "En subdirecciones generales, servicios, secciones, unidades y negociados, pudiendo establecerse otras unidades cuando fuera necesario", "En Centros Directivos, Divisiones Técnicas y Oficinas de Tramitación", "En Secretarías Técnicas, Servicios de Apoyo y Unidades Administrativas"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 72 de la Ley del Consell establece que el nivel administrativo se organizará en subdirecciones generales, servicios, secciones, unidades y negociados, pudiendo establecerse otras unidades cuando así fuese necesario. Esta estructura descendente define la organización interna de los órganos del nivel administrativo desde la subdirección hasta el negociado."
+  },
+  {
+    p: "¿Qué órgano existe en todas las Consellerías como máximo órgano del nivel administrativo, según el artículo 73.1 de la Ley del Consell?",
+    ops: ["La Dirección General de Servicios Comunes", "Una única Secretaría General Administrativa, dependiente de la Subsecretaría", "El Gabinete Técnico del Conseller, como órgano de apoyo a la dirección política", "La Subdirección General de Coordinación Administrativa"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 73.1 de la Ley del Consell establece que en todas las Consellerías, y en la Presidencia en su caso, existirá una única Secretaría General Administrativa como máximo órgano del nivel administrativo de cada una, dependiente de la Subsecretaría. Su función es prestar apoyo directo al Subsecretario y atender todos los servicios generales del Departamento."
+  },
+  {
+    p: "Territorialmente, ¿cómo se estructura la organización de las Consellerías, según el artículo 74 de la Ley del Consell?",
+    ops: ["En servicios provinciales y servicios municipales, siguiendo la división territorial de la Generalitat", "En servicios centrales y servicios periféricos, siendo estos últimos expresión del principio de desconcentración", "En delegaciones territoriales y oficinas comarcales, dependientes de la Conselleria respectiva", "En unidades centrales y unidades desconcentradas, a propuesta de cada Conseller mediante Orden"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 74 de la Ley del Consell establece que la organización de las Consellerías se estructura territorialmente en servicios centrales (regulados en el capítulo anterior) y servicios periféricos. Los servicios periféricos son la expresión organizativa del principio de desconcentración que rige en la actividad de la Administración de la Generalitat."
+  },
+  {
+    p: "¿Sobre qué ámbito territorial tienen competencia los servicios centrales de las Consellerías, según el artículo 75 de la Ley del Consell?",
+    ops: ["Sobre la provincia en la que se ubica la sede central de la Conselleria", "Sobre todo el territorio de la Comunitat Valenciana", "Sobre el municipio de Valencia y su área metropolitana", "Solo sobre los municipios de más de 50.000 habitantes de la Comunitat Valenciana"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 75 de la Ley del Consell establece que los servicios centrales tienen competencia sobre todo el territorio de la Comunitat Valenciana. Esta competencia universal del ámbito central contrasta con la competencia limitada de los servicios periféricos, que solo actúan en su propio ámbito territorial."
+  },
+  {
+    p: "Según el artículo 77 de la Ley del Consell, ¿ante qué tribunales se exige la responsabilidad penal y civil del President y de los miembros del Consell?",
+    ops: ["Ante el Juzgado de Primera Instancia e Instrucción de Valencia o, en su caso, ante la Audiencia Provincial de Valencia", "Ante el Tribunal Superior de Justicia de la Comunitat Valenciana o, en su caso, ante el Tribunal Supremo", "Ante el Tribunal Constitucional cuando los actos sean consecuencia del ejercicio de sus funciones institucionales", "Ante la Sala de lo Contencioso-Administrativo del Tribunal Supremo en todos los casos"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 77 de la Ley del Consell establece que la responsabilidad penal y civil del President de la Generalitat y de los miembros del Consell se exigirá ante el Tribunal Superior de Justicia de la Comunitat Valenciana o, en su caso, ante el Tribunal Supremo. Este aforamiento ante el TSJCV es el equivalente autonómico del aforamiento parlamentario estatal."
+  },
+  {
+    p: "¿Cuál es el régimen de responsabilidad patrimonial de la Administración Pública de la Generalitat, según el artículo 79 de la Ley del Consell?",
+    ops: ["Solo responde por daños causados por dolo o negligencia grave de sus funcionarios o autoridades", "Es exigible por toda lesión que, como consecuencia del funcionamiento de los servicios públicos, sufran los ciudadanos en sus bienes y derechos, salvo casos de fuerza mayor", "Responde únicamente por los daños causados en el ejercicio de potestades de autoridad, no por la prestación de servicios ordinarios", "Solo cubre los daños materiales, quedando excluidos los daños morales o personales de cualquier tipo"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 79 de la Ley del Consell establece que la responsabilidad patrimonial de la Administración Pública de la Generalitat es exigible por toda lesión que, como consecuencia del funcionamiento de los servicios públicos, sufran los ciudadanos en cualquiera de sus bienes y derechos, salvo casos de fuerza mayor. No se requiere culpa o dolo; basta la relación de causalidad."
+  },
+  {
+    p: "Conforme al artículo 44.2 de la Ley del Consell, ¿quién puede promover la celebración de debates generales sobre la acción política y de gobierno, además del Pleno de Les Corts?",
+    ops: ["El Síndic de Greuges, como alto comisionado de Les Corts", "El President del Consell o por acuerdo de Les Corts", "Cualquier grupo parlamentario con un mínimo de diez diputados", "El Consell Jurídic Consultiu, en ejercicio de su función consultiva"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 44.2 de la Ley del Consell establece que el Pleno puede celebrar debates generales sobre la acción política y de gobierno, bien a iniciativa del President del Consell, bien por acuerdo de Les Corts. Estos debates, como el de política general, pueden también concluir con la aprobación de resoluciones de la Cámara."
+  },
+  {
+    p: "¿Qué requerimiento previo exige el artículo 51.2 de la Ley del Consell para presentar formalmente la cuestión de confianza?",
+    ops: ["La firma de al menos la quinta parte de los Diputados que apoyen la cuestión de confianza", "Presentarse en escrito motivado ante la Mesa de Les Corts, acompañado del certificado del Consell acreditando la deliberación previa", "La autorización previa del Presidente de Les Corts para que sea admitida a trámite", "La notificación formal al Delegado del Gobierno en la Comunitat Valenciana con cuarenta y ocho horas de antelación"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 51.2 de la Ley del Consell establece que la cuestión de confianza se presentará en escrito motivado ante la Mesa de Les Corts, acompañada del correspondiente certificado del Consell que acredite la deliberación previa del órgano colegiado de gobierno. Esta formalidad garantiza que el President no actúa unilateralmente sin conocimiento del Consell."
+  },
+  {
+    p: "Según el artículo 63.4 de la Ley del Consell, ¿qué requisito adicional exigen las delegaciones realizadas por órganos del nivel administrativo?",
+    ops: ["La publicación en el DOCV con al menos quince días de antelación a su entrada en vigor", "La autorización previa del Conseller del Departamento correspondiente", "El dictamen del Consell Jurídic Consultiu cuando la competencia afecte a derechos de los ciudadanos", "La comunicación previa al Síndic de Greuges, como garante de los derechos administrativos"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 63.4 de la Ley del Consell establece que las delegaciones realizadas por órganos del nivel administrativo requerirán autorización previa del Conseller. Este requisito de supervisión jerárquica garantiza que el Conseller, como responsable político del Departamento, tenga conocimiento y apruebe las delegaciones que se produzcan en su ámbito."
+  },
+  {
+    p: "¿Puede la delegación de competencias ser revocada por el órgano delegante, según el artículo 63.5 de la Ley del Consell?",
+    ops: ["No, una vez efectuada la delegación solo puede revocarse con autorización de Les Corts", "Sí, las delegaciones podrán ser revocadas en cualquier momento por el órgano delegante", "Solo puede revocarse si el órgano delegado ha incumplido reiteradamente sus obligaciones durante al menos tres meses", "Solo puede revocarse al inicio de cada legislatura o cuando se produce un cambio en la titularidad del Departamento"],
+    c: 1,
+    exp: "<strong>Respuesta correcta: B.</strong> El art. 63.5 de la Ley del Consell establece con claridad que las delegaciones podrán ser revocadas en cualquier momento por el órgano delegante. Esta revocabilidad ad nutum es una característica esencial de la delegación de competencias: el órgano delegante retiene la titularidad de la competencia y puede recuperar su ejercicio cuando lo considere oportuno."
+  }
+];
+
+// ── ALEATORIZACIÓN ──
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function prepararPreguntas() {
+  const mezcladas = shuffle(BANCO);
+  return mezcladas.map(q => {
+    const textoCorrecta = q.ops[q.c];
+    const opsNuevas = shuffle(q.ops);
+    const nuevoC = opsNuevas.indexOf(textoCorrecta);
+    return { p: q.p, ops: opsNuevas, c: nuevoC, exp: q.exp };
+  });
+}
+
+let preguntas = [];
+let respondidas = 0, correctas = 0, incorrectas = 0;
+
+function actualizarBarra() {
+  const pct = preguntas.length ? (respondidas / preguntas.length) * 100 : 0;
+  document.getElementById('barraFill').style.width = pct + '%';
+  document.getElementById('barraNum').textContent = respondidas + ' / ' + preguntas.length;
+  document.getElementById('scoreOk').textContent = '✓ ' + correctas;
+  document.getElementById('scoreKo').textContent = '✗ ' + incorrectas;
+}
+
+function responder(qi, oi) {
+  const q = preguntas[qi];
+  const btns = document.querySelectorAll('[data-qi="' + qi + '"]');
+  btns.forEach(b => b.disabled = true);
+  btns.forEach((b, j) => {
+    if (j === q.c) b.classList.add('correcta');
+    else if (j === oi && oi !== q.c) b.classList.add('incorrecta');
+  });
+  document.getElementById('exp-' + qi).classList.add('visible');
+  respondidas++;
+  if (oi === q.c) correctas++; else incorrectas++;
+  actualizarBarra();
+  if (respondidas === preguntas.length) setTimeout(mostrarResultado, 700);
+}
+
+function mostrarResultado() {
+  const pct = Math.round((correctas / preguntas.length) * 100);
+  document.getElementById('resPunt').innerHTML = correctas + ' <span>/ ' + preguntas.length + '</span>';
+  document.getElementById('resCorr').textContent = correctas;
+  document.getElementById('resIncorr').textContent = incorrectas;
+  document.getElementById('resPct').textContent = pct + '%';
+
+  let txt, col, bg;
+  if (pct >= 90)      { txt = '🏆 Sobresaliente'; col = '#166534'; bg = '#f0fdf4'; }
+  else if (pct >= 75) { txt = '✅ Notable';        col = '#1e3a5f'; bg = '#eff6ff'; }
+  else if (pct >= 60) { txt = '📘 Aprobado';       col = '#92400e'; bg = '#fffbeb'; }
+  else                { txt = '❌ Insuficiente — ¡Sigue practicando!'; col = '#991b1b'; bg = '#fef2f2'; }
+
+  document.getElementById('resCalif').innerHTML =
+    '<span class="calif-badge" style="background:' + bg + ';color:' + col + '">' + txt + '</span>';
+
+  const el = document.getElementById('resultado');
+  el.classList.add('visible');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function render() {
+  respondidas = 0; correctas = 0; incorrectas = 0;
+  preguntas = prepararPreguntas();
+  actualizarBarra();
+
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+  const letras = ['A','B','C','D'];
+
+  preguntas.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const opsHTML = q.ops.map((op, j) =>
+      `<button class="opcion" data-qi="${i}" onclick="responder(${i},${j})">
+        <span class="letra">${letras[j]})</span><span>${op}</span>
+      </button>`
+    ).join('');
+    card.innerHTML =
+      `<div class="card-num">Pregunta ${i + 1} de ${preguntas.length}</div>
+       <div class="card-pregunta">${q.p}</div>
+       <div class="opciones">${opsHTML}</div>
+       <div class="explicacion" id="exp-${i}">${q.exp}</div>`;
+    main.appendChild(card);
+  });
+
+  const sep = document.createElement('div');
+  sep.className = 'divider';
+  sep.textContent = 'Fin del test';
+  main.appendChild(sep);
+
+  const res = document.createElement('div');
+  res.className = 'resultado';
+  res.id = 'resultado';
+  res.innerHTML =
+    `<div class="resultado-eyebrow">Resultado final</div>
+     <h2>Test completado</h2>
+     <div class="resultado-nota" id="resPunt">0 <span>/ 50</span></div>
+     <div id="resCalif"></div>
+     <div class="stats">
+       <div class="stat"><div class="stat-num" id="resCorr" style="color:#166534">0</div><div class="stat-lab">Correctas</div></div>
+       <div class="stat"><div class="stat-num" id="resIncorr" style="color:#991b1b">0</div><div class="stat-lab">Incorrectas</div></div>
+       <div class="stat"><div class="stat-num" id="resPct">0%</div><div class="stat-lab">% aciertos</div></div>
+     </div>
+     <p class="resultado-hint">Desplázate hacia arriba para revisar las explicaciones de cada pregunta.</p>
+     <button class="btn btn-naranja" onclick="render(); window.scrollTo({top:0,behavior:'smooth'})">↺ Repetir con nuevo orden</button>`;
+  main.appendChild(res);
+}
+
+render();
+</script>
+</body>
+</html>
